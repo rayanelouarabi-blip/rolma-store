@@ -298,7 +298,48 @@ input.bad{border-color:#b3261e;outline:1px solid #b3261e}
   <p style="color:var(--mut);font-size:13px" data-i="call_you"></p>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="#track" class="btn ghost" data-close data-i="nav_track"></a><button class="btn" data-close data-i="continue"></button></div></div></div>
 
-<
+<div id="admin">
+  <div id="alogin" class="login"><div class="lang" style="justify-content:center;margin-bottom:12px" role="group"><button data-lang="fr">FR</button><span aria-hidden="true">/</span><button data-lang="ar">AR</button></div><h2>Espace admin</h2><p style="color:var(--mut);font-size:13px" id="ahint">Accès réservé.</p>
+    <div class="pwbox"><input type="password" id="apw" placeholder="Code d’accès" autocomplete="off"><button type="button" class="eye" id="apw_eye" aria-label="Afficher le code" title="Afficher le code" aria-pressed="false"><svg class="eopen" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eoff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5.5 19 1.5 12 1.5 12a19 19 0 0 1 4.6-5.6M9.9 5.2A10.4 10.4 0 0 1 12 5c6.5 0 10.5 7 10.5 7a19 19 0 0 1-2.2 3.2M1.5 1.5l21 21M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg></button></div><input type="password" id="apw2" placeholder="Confirmer le code" autocomplete="off" style="display:none;margin-top:8px"><div class="err" id="aerr"></div>
+    <button class="btn blk" id="alog">Connexion</button><p><a href="#" style="color:var(--gold);font-size:13px">← Retour à la boutique</a></p></div>
+  <div id="adash" style="display:none">
+    <div class="adm-top"><h2>Rolma Store · Admin</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="lang" role="group"><button data-lang="fr">FR</button><span aria-hidden="true">/</span><button data-lang="ar">AR</button></div><a href="#" class="btn ghost sm">Boutique</a> <button class="btn sm" id="alogout">Déconnexion</button></div></div>
+    <p id="dbmode" style="font-size:12px;color:var(--mut);margin:0 0 12px"></p><div class="stats" id="stats"></div><div class="ov" id="odv"></div><div class="modal wide" id="odm"></div><div class="ov" id="phv"></div><div class="modal" id="phm"></div><div class="ov" id="dlv"></div><div class="modal" id="dlm"></div>
+    <div class="tabs" style="margin-bottom:14px"><button class="on" data-tab="orders">Commandes</button><button data-tab="products">Produits &amp; stock</button><button data-tab="settings">Paramètres</button></div>
+    <div class="panel" id="t_orders">
+      <div class="bar"><select id="fstatus"><option value="">Tous les statuts</option></select><input id="fphone" placeholder="N° de commande, téléphone ou nom…"><button class="btn sm" id="csv" style="flex:0 0 auto">Export to CSV</button></div>
+      <div class="err" id="csverr"></div>
+      <div class="scroll"><table><thead><tr><th>ID</th><th>Date</th><th>Client</th><th>Téléphone</th><th>Ville</th><th>Adresse</th><th>Produits</th><th>Total</th><th>Statut</th><th>WhatsApp</th></tr></thead><tbody id="obody"></tbody></table></div>
+    </div>
+    <div class="panel" id="t_products" style="display:none">
+      <h3 id="ptitle">Ajouter un produit</h3>
+      <div class="form2">
+        <div><label>Nom (FR)</label><input id="p_name"></div><div><label>Nom (AR)</label><input id="p_nameAr" dir="rtl"></div>
+        <div><label>Catégorie</label><select id="p_cat"></select></div><div><label>Prix (DH)</label><input id="p_price" type="number" min="0"></div>
+        <div><label>Ancien prix (promo)</label><input id="p_old" type="number" min="0"></div><div><label>Stock</label><input id="p_stock" type="number" min="0"></div>
+        <div style="grid-column:1/-1"><label>Description (FR)</label><input id="p_desc"></div>
+        <div style="grid-column:1/-1"><label>Description (AR)</label><input id="p_descAr" dir="rtl"></div><div style="grid-column:1/-1"><label>Photo du produit</label><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start"><img id="pf_prev" alt="" style="width:120px;height:150px;object-fit:cover;border:1px solid var(--line);background:#fff"><div style="flex:1;min-width:220px"><label class="btn sm" for="pf_file" style="margin:0;cursor:pointer;display:inline-block">Choisir un fichier</label><input type="file" id="pf_file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none"> <button type="button" class="btn ghost sm" id="pf_reset">Retirer la photo</button><p style="font-size:12px;color:var(--mut);margin:8px 0 10px">PNG, JPG, WebP ou SVG · 5 Mo max</p><input id="p_image" dir="ltr" placeholder="https://… (lien d’image, facultatif)"><div class="err" id="pf_msg"></div></div></div></div>
+        <div style="grid-column:1/-1"><label>Ingrédients (facultatif)</label><textarea id="p_ing" rows="2"></textarea></div>
+        <div style="grid-column:1/-1"><label>Mode d’emploi (facultatif)</label><textarea id="p_use" rows="2"></textarea></div>
+      </div>
+      <div style="margin:14px 0 22px"><button class="btn sm" id="psave">Enregistrer</button> <button class="btn ghost sm" id="pcancel">Annuler</button> <span class="err" id="perr"></span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px"><h3>Liste des produits</h3><button class="btn sm" id="addp_btn">+ Ajouter un produit</button></div>
+      <div class="scroll"><table style="min-width:700px"><thead><tr><th></th><th>Produit</th><th>Prix</th><th>Stock</th><th>État</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div>
+    </div>
+    <div class="panel" id="t_settings" style="display:none">
+      <h3>Logo de la boutique</h3>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:12px 0 4px"><div style="border:1px solid var(--line);padding:14px;background:#fff"><img id="lgprev" alt="Logo" style="height:90px;width:auto;display:block"></div><div><label class="btn sm" for="lg_file" style="margin:0;cursor:pointer;display:inline-block">Changer le logo</label><input type="file" id="lg_file" accept="image/png,image/jpeg,image/webp" style="display:none"> <button class="btn ghost sm" id="lg_reset">Rétablir le logo par défaut</button><p style="font-size:12px;color:var(--mut);margin:8px 0 0">PNG, JPG ou WebP · 5 Mo max · fond transparent conseillé</p><div class="err" id="lg_msg"></div></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <h3>Paramètres de la boutique</h3>
+      <div class="form2"><div><label>Numéro WhatsApp (ex. 212612345678)</label><input id="s_wa" inputmode="numeric"></div><div><label>Frais de livraison standard (DH)</label><input id="s_ship" type="number" min="0"></div><div><label>Frais réduits (DH)</label><input id="s_shiploc" type="number" min="0"></div><div><label>Livraison gratuite dès (DH)</label><input id="s_free" type="number" min="0"></div><div style="grid-column:1/-1"><label>Villes à tarif réduit (séparées par des virgules)</label><input id="s_loc" maxlength="400"></div><div style="grid-column:1/-1"><label>Notes de livraison (FR)</label><input id="s_nfr" maxlength="300"></div><div style="grid-column:1/-1"><label>Notes de livraison (AR)</label><input id="s_nar" dir="rtl" maxlength="300"></div></div>
+      <div style="margin:14px 0"><button class="btn sm" id="ssave">Enregistrer</button> <span class="err" id="serr"></span></div>
+      <h3 style="margin-top:24px">Codes promo</h3>
+      <div class="form2"><div><label>Code</label><input id="c_code"></div><div><label>Réduction (%)</label><input id="c_pct" type="number" min="1" max="100"></div></div>
+      <div style="margin:10px 0 16px"><button class="btn sm" id="cadd">Ajouter le code</button> <span class="err" id="cerr2"></span></div>
+      <div class="scroll"><table style="min-width:420px"><thead><tr><th>Code</th><th>%</th><th>État</th><th></th></tr></thead><tbody id="cbody"></tbody></table></div>
+    </div>
+  </div>
+</div>
 
 <script>
 /* Rolma Store configuration.
